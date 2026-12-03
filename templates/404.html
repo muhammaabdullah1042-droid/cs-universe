@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | CS Universe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="empty-state standalone">
+        <div class="section-kicker">404 ERROR</div>
+        <h1>Lost in the universe?</h1>
+        <p>The page you're looking for doesn't exist.</p>
+        <a class="button button-primary" href="{{ url_for('home') }}">Back to home</a>
+    </main>
+</body>
+</html>
