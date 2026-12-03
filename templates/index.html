@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover computer science and technology learning resources in one place.">
+    <meta name="theme-color" content="#081426">
+    <title>CS Universe | Learn Without Limits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="CS Universe home">
+        <span class="brand-mark">CS</span>
+        <span>UNIVERSE</span>
+    </a>
+    <nav class="top-nav">
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR TECHNOLOGY LEARNING HUB</div>
+            <h1>One search.<br><span>Infinite knowledge.</span></h1>
+            <p class="hero-copy">Discover books, video lessons, PDFs, courses, documentation and practice resources — all in one place.</p>
+
+            <form class="search-form" action="{{ url_for('home') }}" method="get" role="search">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input type="search" name="q" value="{{ query }}" placeholder="What do you want to learn today?" aria-label="Search learning resources">
+                {% if selected_category != "All" %}
+                    <input type="hidden" name="category" value="{{ selected_category }}">
+                {% endif %}
+                <button type="submit">Search <span aria-hidden="true">→</span></button>
+            </form>
+
+            <div class="popular-searches">
+                <span>Popular:</span>
+                <a href="{{ url_for('home', q='python') }}">Python</a>
+                <a href="{{ url_for('home', q='web development') }}">Web development</a>
+                <a href="{{ url_for('home', q='computer science') }}">Computer science</a>
+                <a href="{{ url_for('home', q='javascript') }}">JavaScript</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="explore">
+        <div class="section-heading">
+            <div>
+                <div class="section-kicker">RESOURCE LIBRARY</div>
+                <h2>Explore learning resources</h2>
+                <p>Choose a category or search for a topic to get started.</p>
+            </div>
+            <div class="resource-count"><strong>{{ resources|length }}</strong><span>shown · {{ total_resources }} starter resources</span></div>
+        </div>
+
+        <div class="category-list" aria-label="Resource categories">
+            {% for category in categories %}
+                <a class="category-pill {% if selected_category == category %}active{% endif %}"
+                   href="{{ url_for('home', category=category, q=query) }}">{{ category }}</a>
+            {% endfor %}
+        </div>
+
+        {% if resources %}
+        <div class="resource-grid">
+            {% for item in resources %}
+            <article class="resource-card">
+                <div class="card-topline">
+                    <span class="resource-icon icon-{{ item.category|lower }}">{{ item.category[:1] }}</span>
+                    <span class="type-label">{{ item.category }}</span>
+                    {% if item.free %}<span class="free-label">FREE</span>{% else %}<span class="paid-label">PAID</span>{% endif %}
+                </div>
+                <h3>{{ item.title }}</h3>
+                <p class="card-description">{{ item.description }}</p>
+                <div class="card-source">SOURCE <strong>{{ item.source }}</strong></div>
+                <div class="card-actions">
+                    <a class="button button-primary" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Open resource <span>↗</span></a>
+                    {% if item.download_url %}
+                    <a class="button button-download" href="{{ item.download_url }}" target="_blank" rel="noopener noreferrer">Download ↓</a>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">⌕</div>
+            <h3>No matching resources yet</h3>
+            <p>Try another topic or choose a different category.</p>
+            <a class="button button-primary" href="{{ url_for('home') }}">Clear search</a>
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-symbol">✳</div>
+        <div>
+            <div class="section-kicker">BUILT FOR CURIOUS MINDS</div>
+            <h2>Make learning easier.</h2>
+            <p>CS Universe brings useful technology learning links together. We aim to help learners spend less time searching and more time understanding, building and practising.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <a class="brand footer-brand" href="{{ url_for('home') }}"><span class="brand-mark">CS</span><span>UNIVERSE</span></a>
+    <p>One universe. Unlimited knowledge.</p>
+    <span class="copyright">© 2026 CS Universe · Learning starts here.</span>
+</footer>
+</body>
+                                                              </html>
+                                                              
